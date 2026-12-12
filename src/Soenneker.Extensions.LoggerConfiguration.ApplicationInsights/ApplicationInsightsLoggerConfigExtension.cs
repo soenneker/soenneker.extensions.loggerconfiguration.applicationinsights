@@ -14,7 +14,7 @@ namespace Soenneker.Extensions.LoggerConfiguration.ApplicationInsights;
 public static class ApplicationInsightsLoggerConfigExtension
 {
     /// <summary>
-    /// Adds the Application Insights sink (asynchronously) unless the config says that we shouldn't
+    /// Adds the Application Insights sink when enabled in configuration.
     /// </summary>
     public static void AddApplicationInsightsLogging(this Serilog.LoggerConfiguration loggerConfiguration,
         IServiceProvider services, IConfiguration config)
@@ -26,8 +26,8 @@ public static class ApplicationInsightsLoggerConfigExtension
 
         LogEventLevel logEventLevel = config.GetLogEventLevel();
 
-        loggerConfiguration.WriteTo.Async(a => a.ApplicationInsights(
+        loggerConfiguration.WriteTo.ApplicationInsights(
             services.GetRequiredService<TelemetryConfiguration>(),
-            TelemetryConverter.Traces, logEventLevel));
+            TelemetryConverter.Traces, logEventLevel);
     }
 }
