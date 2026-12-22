@@ -19,13 +19,7 @@ public static class ApplicationInsightsLoggerConfigExtension
     public static void AddApplicationInsightsLogging(this Serilog.LoggerConfiguration loggerConfiguration,
         IServiceProvider services, IConfiguration config)
     {
-        const string key = "Azure:AppInsights:Enable";
-        string? setting = config[key];
-        if (setting is null)
-            return;
-
-        if (!bool.TryParse(setting, out bool enabled))
-            enabled = config.GetValue<bool>(key);
+        var enabled = config.GetValue<bool>("Azure:AppInsights:Enable");
 
         if (!enabled)
             return;
